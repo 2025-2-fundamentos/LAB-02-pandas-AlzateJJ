@@ -23,3 +23,12 @@ def pregunta_09():
     39  39  E   5  1998-01-26  1998
 
     """
+    import pandas as pd
+      # Leer el archivo tbl0.tsv
+    df = pd.read_csv("files/input/tbl0.tsv", sep="\t")
+     
+     # Agregar la columna 'suma' que es la suma de 'c0' y 'c2'
+    df['year'] = df['c3'].str[:4]
+    return df
+print(pregunta_09())
+

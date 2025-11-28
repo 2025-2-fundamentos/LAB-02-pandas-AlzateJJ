@@ -20,3 +20,17 @@ def pregunta_13():
     E    275
     Name: c5b, dtype: int64
     """
+    import pandas as pd
+
+    # Leer los archivos tbl0.tsv y tbl2.tsv
+    df0 = pd.read_csv("files/input/tbl0.tsv", sep="\t")
+    df2 = pd.read_csv("files/input/tbl2.tsv", sep="\t")
+
+    # Hacer el merge de los dos DataFrames usando 'c0' como clave
+    merged_df = pd.merge(df0, df2, on='c0')
+
+    # Calcular la suma de 'c5b' por cada valor en 'c1'
+    suma_c5b_por_c1 = merged_df.groupby('c1')['c5b'].sum()
+
+    return suma_c5b_por_c1 
+print(pregunta_13())

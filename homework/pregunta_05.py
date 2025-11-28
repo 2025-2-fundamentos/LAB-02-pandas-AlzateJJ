@@ -20,3 +20,15 @@ def pregunta_05():
     E    9
     Name: c2, dtype: int64
     """
+    import pandas as pd
+
+    # Leer el archivo tbl0.tsv
+    df = pd.read_csv("files/input/tbl0.tsv", sep="\t")
+
+    # Calcular el valor máximo de 'c2' por cada letra en 'c1'
+    max_c2_por_c1 = df.groupby('c1')['c2'].max()
+    df.groupby
+
+    return max_c2_por_c1
+
+print(pregunta_05())
